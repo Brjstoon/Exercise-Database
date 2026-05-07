@@ -1,0 +1,63 @@
+create database store;
+
+
+
+create table countries(
+                          code int primary key ,
+                          name varchar(20) unique ,
+                          continent_name varchar(20) not null
+);
+
+
+create table products(
+                         id int primary key ,
+                         name varchar(10) not null ,
+                         price int default 0 ,
+                         status varchar(10) check ( status='valid' or status='expired' ),
+                         created_at datetime default current_timestamp
+);
+
+
+create table users(
+    id int primary key ,
+    full_name varchar(20) ,
+    email varchar(20) unique ,
+    gender char(1) check ( gender='m' or gender='f' ),
+    date_of_birth varchar(15) ,
+    created_at datetime default current_timestamp ,
+    country_code int ,
+    foreign key (country_code) references countries(code)
+);
+
+
+create table orders(
+    id int primary key ,
+    user_id int ,
+    status varchar(6) check ( status='start' or status='finish' ),
+    created_at datetime default current_timestamp ,
+    foreign key (user_id) references users(id)
+);
+
+
+create table order_products(
+    order_id int ,
+    product_id int ,
+    quantity int default 0 ,
+    foreign key (order_id) references orders(id) ,
+    foreign key (product_id) references products(id)
+);
+
+
+
+
+insert into countries values (1234,'KSA','Asia');
+insert into users values (12,'Yasir Alhassan','yasir@gmail.com','m','2002-05-09',current_timestamp,'1234');
+insert into orders values (111,12,'start',current_timestamp);
+insert into products values (1000,'iphone',3500,'expired',current_timestamp);
+insert into products values (1001,'galaxy',3000,'valid',current_timestamp);
+insert into order_products values (111,1000,2);
+
+
+update countries set continent_name='The great KSA' where code=1234;
+
+delete from products where id=1001;
